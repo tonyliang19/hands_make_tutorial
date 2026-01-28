@@ -1,0 +1,107 @@
+/*-- scss:defaults --*/
+
+/* Custom theme for UBC Workshop slides */
+
+$presentation-heading-color: #002145; /* UBC blue */
+$link-color: #0055B7; /* UBC light blue */
+
+// Main colors
+$secondary: #e98a15;
+$tertiary: #2a76dd;
+$quaternary: #ff170d;
+$fifth-color: #f9c80e;
+
+
+// Headings
+$headingLineHeight: 1.2;
+$headingLetterSpacing: normal;
+
+// Heading sizes
+$heading1Size: 3.00em;
+$heading2Size: 2em; //2.11em;
+$heading3Size: 1.55em;
+$heading4Size: 1.00em;
+
+$presentation-font-size-root: 42px; 
+
+/*-- scss:rules --*/
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: $presentation-heading-color;
+}
+
+.reveal a {
+  color: $link-color;
+}
+
+.reveal pre {
+  font-size: 0.75em;
+}
+
+.reveal code {
+  font-size: 0.85em;
+}
+
+.secondary {color: $secondary;}
+.tertiary {color: $tertiary;}
+.quaternary {color: $quaternary;}
+.fifth-color {color: $fifth-color;}
+
+.smaller {
+  font-size: 0.5em;
+}
+
+/* custom.scss */
+
+.center2 {
+  /* 1. Create a full-height Flex column */
+  height: 90vh !important; /* Uses 90% of screen height */
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  
+  /* 2. Custom Typography */
+  h2 {
+    font-size: 2.5em !important;
+    margin-bottom: 0.5em !important;
+  }
+
+  h4 {
+    font-size: 1.3em !important;
+    opacity: 0.8;
+  }
+  
+  /* 3. THE MAGIC: "Springs" to handle layout without overlap */
+  
+  /* Spring #1: Pushes the text block down from the top */
+  & > *:first-child {
+    margin-top: auto;
+  }
+
+  /* Spring #2: Pushes the logo down to the bottom */
+  /* This targets the paragraph containing the image */
+  p:last-child {
+    margin-top: auto; 
+    margin-bottom: 0; /* Sticks strictly to bottom */
+    
+    /* Ensure the image container doesn't shrink if text is long */
+    flex-shrink: 0; 
+  }
+
+  /* 4. Logo Styling */
+  img {
+    width: 300px;
+    max-width: 60vw; /* Responsive limiter */
+    display: block;  /* Removes inline spacing */
+    margin: 0 auto;  /* Horizontal centering */
+  }
+
+  /* 5. Handle <br> tags properly in flex containers */
+  br {
+    display: block;
+    content: "";
+    margin-top: 20px; 
+  }
+}
